@@ -74,15 +74,13 @@ function demoStore(cfg) {
   const tx = async (mode, fn) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction("img", mode); const q = fn(t.objectStore("img")); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
   const cache = new Map();
 
-  // Gerenciamento de sessão simples
-  let activeUser = read("auth_user", {
-    uid: "demo-admin",
-    name: "Administrador (Systekna)",
-    email: "admin@systekna.com.br",
-    photo: "",
-    isAdmin: true,
-    authType: "admin_pin"
-  });
+  // Sessão local. No modo demonstração NUNCA existe administrador: não há servidor que
+  // valide credencial, então qualquer "admin" aqui seria só um interruptor no navegador.
+  // Sessão salva (inclusive adulterada) é reduzida a visitante sem privilégio.
+  const sanitizeLocal = u => (u && typeof u === "object" && String(u.uid || "").startsWith("guest-"))
+    ? { uid: String(u.uid), name: String(u.name || "Visitante").slice(0, 30), email: "", photo: "", isAdmin: false, authType: "guest" }
+    : null;
+  let activeUser = sanitizeLocal(read("auth_user", null));
   const authSubs = new Set();
   const emitAuth = () => authSubs.forEach(cb => cb(activeUser));
 
@@ -90,24 +88,10 @@ function demoStore(cfg) {
     mode: "demo",
     onAuth(cb) { authSubs.add(cb); setTimeout(() => cb(activeUser), 0); return () => authSubs.delete(cb); },
 
-    // Autenticação simples (PIN mestre / E-mail ou Visitante)
-    async signInWithCredentials(identifier, pinOrPass) {
-      const pin = String(pinOrPass || "").trim();
-      const masterPin = String(cfg.adminMasterPin || "123456").trim();
-      const email = String(identifier || "").trim().toLowerCase();
-      const isAdmin = (pin === masterPin) || ((cfg.adminEmails || []).some(e => String(e).toLowerCase() === email));
-
-      activeUser = {
-        uid: isAdmin ? "admin-" + (email.split("@")[0] || "demo") : "user-" + newId().slice(0, 8),
-        name: isAdmin ? "Administrador Systekna" : (identifier || "Usuário"),
-        email: email || "admin@systekna.com.br",
-        photo: "",
-        isAdmin: isAdmin,
-        authType: "credentials"
-      };
-      write("auth_user", activeUser);
-      emitAuth();
-      return activeUser;
+    // Modo demonstração não tem administrador: a gestão exige Firebase Authentication
+    // e as regras do Firestore (validadas no servidor).
+    async signInWithCredentials() {
+      throw err("permission", "A gestão não está disponível no modo demonstração.");
     },
 
     async signInAsGuest(name) {
@@ -126,10 +110,7 @@ function demoStore(cfg) {
     },
 
     async signIn() {
-      activeUser = { uid: "demo-admin", name: "Administrador (Systekna)", email: "admin@systekna.com.br", photo: "", isAdmin: true, authType: "google" };
-      write("auth_user", activeUser);
-      emitAuth();
-      return activeUser;
+      throw err("permission", "Entrar com Google exige a loja conectada ao Firebase.");
     },
 
     async signOut() {
@@ -219,13 +200,16 @@ async function firebaseStore(cfg) {
   A.getRedirectResult(auth).catch(() => {});
 
   const admins = (cfg.adminEmails || []).map(e => String(e).toLowerCase());
-  const masterPin = String(cfg.adminMasterPin || "123456").trim();
 
-  // Sessão manual para fallback/PIN simples
+  // Sessão manual só para visitante (sem privilégio). Valor salvo/adulterado vira visitante ou nada.
+  const sanitizeGuest = u => (u && typeof u === "object" && String(u.uid || "").startsWith("guest-"))
+    ? { uid: String(u.uid), name: String(u.name || "Visitante").slice(0, 30), email: "", photo: "", isAdmin: false, authType: "guest" }
+    : null;
   let localSession = null;
   try {
     const s = localStorage.getItem("stk-fb-session");
-    if (s) localSession = JSON.parse(s);
+    if (s) localSession = sanitizeGuest(JSON.parse(s));
+    if (!localSession) localStorage.removeItem("stk-fb-session");
   } catch (_) {}
 
   const authSubs = new Set();
@@ -233,7 +217,8 @@ async function firebaseStore(cfg) {
     if (localSession) return localSession;
     if (!u) return null;
     const email = (u.email || "").toLowerCase();
-    const isAdmin = !!(u.email && admins.includes(email));
+    // Só e-mail verificado pelo provedor conta; a autorização real é das regras do Firestore.
+    const isAdmin = !!(u.email && u.emailVerified === true && admins.includes(email));
     return {
       uid: u.uid,
       name: u.displayName || u.email || "Usuário",
@@ -274,25 +259,9 @@ async function firebaseStore(cfg) {
       return () => authSubs.delete(cb);
     },
 
-    // Autenticação simples (PIN / Senha / Visitante)
+    // E-mail e senha pelo Firebase Authentication (sem PIN ou atalho no cliente)
     async signInWithCredentials(identifier, pinOrPass) {
-      const pin = String(pinOrPass || "").trim();
       const email = String(identifier || "").trim().toLowerCase();
-
-      // Autenticação por PIN Mestre Administrativo
-      if (pin === masterPin || (admins.includes(email) && pin === masterPin)) {
-        localSession = {
-          uid: "admin-" + (email.split("@")[0] || "master"),
-          name: "Administrador Systekna",
-          email: email || admins[0] || "admin@systekna.com.br",
-          photo: "",
-          isAdmin: true,
-          authType: "admin_pin"
-        };
-        localStorage.setItem("stk-fb-session", JSON.stringify(localSession));
-        emitAuth();
-        return localSession;
-      }
 
       // Tenta Firebase Auth com E-mail e Senha caso configurado
       try {

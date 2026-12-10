@@ -136,22 +136,22 @@ const V={
   if(!me)return{eyebrow:'Autenticação',title:'Minha conta',sub:true,html:
    '<div class="glass about" style="text-align:left;max-width:440px;margin:0 auto">'+
    '<div style="text-align:center"><span class="mark" style="display:inline-grid;margin:0 auto 12px">'+svg(ICON.escudo,'i')+'</span>'+
-   '<h2>Entre na Loja Systekna</h2><p style="color:var(--soft);font-size:14px">Acesse como Administrador para gerenciar os apps ou como Visitante para avaliar.</p></div>'+
-   '<div class="feed-box" style="margin-top:14px;background:var(--surface)">'+
+   '<h2>Entre na Loja Systekna</h2><p style="color:var(--soft);font-size:14px">'+(demo?'Entre como Visitante para avaliar e favoritar apps.':'Acesse como Administrador para gerenciar os apps ou como Visitante para avaliar.')+'</p></div>'+
+   (demo?'':'<div class="feed-box" style="margin-top:14px;background:var(--surface)">'+
    '<b style="font-size:15px;display:flex;align-items:center;gap:6px">'+svg(ICON.lock,'i')+'Acesso do Gestor / Administrador</b>'+
-   '<div class="fld"><span class="lbl"><span>E-mail</span></span><input type="email" id="authEmail" placeholder="admin@systekna.com.br" value="admin@systekna.com.br"></div>'+
-   '<div class="fld"><span class="lbl"><span>PIN ou Senha</span></span>'+
-   '<div class="pass-box"><input type="password" id="authPass" placeholder="Digite o PIN (ex: 123456)"><button type="button" class="pass-btn" id="passToggle" aria-label="Mostrar senha">'+svg(ICON.eye)+'</button></div></div>'+
+   '<div class="fld"><span class="lbl"><span>E-mail</span></span><input type="email" id="authEmail" autocomplete="username" placeholder="seu e-mail de gestor"></div>'+
+   '<div class="fld"><span class="lbl"><span>Senha</span></span>'+
+   '<div class="pass-box"><input type="password" id="authPass" autocomplete="current-password" placeholder="Digite a senha"><button type="button" class="pass-btn" id="passToggle" aria-label="Mostrar senha">'+svg(ICON.eye)+'</button></div></div>'+
    '<button class="btn full" id="authBtn" style="margin-top:6px">'+svg(ICON.lock,'i')+'Entrar como Administrador</button>'+
-   '</div>'+
+   '</div>')+
    '<div class="feed-box" style="margin-top:12px;background:var(--surface)">'+
    '<b style="font-size:15px;display:flex;align-items:center;gap:6px">'+svg(ICON.user,'i')+'Acesso Rápido de Visitante</b>'+
    '<p style="color:var(--soft);font-size:13px;margin:0">Avalie e favorite apps informando apenas seu nome ou apelido:</p>'+
    '<div class="fld"><input type="text" id="guestName" placeholder="Seu nome ou apelido" maxlength="30"></div>'+
    '<button class="btn sec full" id="guestBtn">'+svg(ICON.user,'i')+'Entrar como Visitante</button>'+
    '</div>'+
-   '<div style="text-align:center;margin-top:16px"><p style="font-size:12px;color:var(--faint);margin-bottom:8px">Ou use autenticação Google federada:</p>'+
-   '<button class="btn sec full" data-signin>'+svg('M21 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.1a4.4 4.4 0 01-1.9 2.9v2.4h3.1c1.8-1.7 2.7-4.1 2.7-7.1zM12 21c2.6 0 4.7-.9 6.3-2.3l-3.1-2.4c-.8.6-1.9.9-3.2.9-2.5 0-4.6-1.7-5.3-3.9H3.5v2.5A9.5 9.5 0 0012 21z','i')+'Entrar com Google</button></div></div>',
+   (demo?'':'<div style="text-align:center;margin-top:16px"><p style="font-size:12px;color:var(--faint);margin-bottom:8px">Ou use autenticação Google federada:</p>'+
+   '<button class="btn sec full" data-signin>'+svg('M21 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.1a4.4 4.4 0 01-1.9 2.9v2.4h3.1c1.8-1.7 2.7-4.1 2.7-7.1zM12 21c2.6 0 4.7-.9 6.3-2.3l-3.1-2.4c-.8.6-1.9.9-3.2.9-2.5 0-4.6-1.7-5.3-3.9H3.5v2.5A9.5 9.5 0 0012 21z','i')+'Entrar com Google</button></div>')+'</div>',
    after(){
      const pIn=$('authPass'),pBtn=$('passToggle');
      if(pBtn&&pIn){
@@ -164,7 +164,7 @@ const V={
      }
      if($('authBtn'))$('authBtn').onclick=async()=>{
        const email=($('authEmail').value||'').trim(),pass=($('authPass').value||'').trim();
-       if(!pass){toast('Informe o PIN ou senha');return}
+       if(!email||!pass){toast('Informe e-mail e senha');return}
        $('authBtn').disabled=true;
        try{
          await store.signInWithCredentials(email,pass);

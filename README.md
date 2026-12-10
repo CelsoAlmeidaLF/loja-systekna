@@ -80,6 +80,8 @@ A permissão de administrador é garantida pelas **regras do Firestore** (servid
 
 ## 5. Usando a Gestão
 
+> Sem Firebase (modo demonstração) a Gestão fica **fechada**: não existe PIN nem conta de administrador no navegador. Para gerir o catálogo publicado, edite `js/seed.js` e suba `CURRENT_SEED_VER` em `js/data.js`; a Gestão pela tela exige Firebase Authentication (conta de gestor com e-mail verificado em `adminEmails` e nas regras do Firestore). Testes: `node --test test/`.
+
 - **Novo app / Editar:** nome, descrição curta, categoria, status, cor, **ícone próprio** (imagem recortada em quadrado) ou ícone da galeria, **telas do app** (até 8, reordenáveis), descrição, recursos, onde ficam os dados, link, versão, novidades, publicado e destaque.
 - **Versão nova:** ao mudar o campo *Versão*, o app ganha o selo **Atualizado** por 14 dias e entra em **Novidades recentes** por 30 dias.
 - **Catálogo:** setas para mudar a ordem, chave para publicar ou ocultar.

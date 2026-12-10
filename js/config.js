@@ -6,11 +6,11 @@
    2) Com Firebase: cole aqui o objeto firebaseConfig do console
       (Configurações do projeto → Seus apps → Web) e adicione seu e-mail
       em adminEmails.
-   3) adminMasterPin: PIN simples para autenticação direta de Administrador
-      sem dependência de pop-ups bloqueados no navegador.
+   3) Não existe PIN nem senha de administrador neste arquivo: tudo aqui é público.
+      A gestão exige Firebase Authentication e é autorizada pelas regras do Firestore.
    ========================================================= */
 window.STK_CONFIG = {
-  appVersion: "1.4.2",
+  appVersion: "1.4.3",
 
   /* Em modo demonstração (null), o catálogo local e o cofre operam com Local-First.
      Para conectar ao Firebase Firestore do ecossistema Systekna, descomente: */
@@ -29,9 +29,6 @@ window.STK_CONFIG = {
     "celso@systekna.com.br",
     "admin@systekna.com.br"
   ],
-
-  // PIN mestre de acesso administrativo imediato (sem pop-up externo)
-  adminMasterPin: "123456",
 
   contactEmail: "contato@systekna.com.br"
 };
