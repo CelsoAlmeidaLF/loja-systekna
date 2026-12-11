@@ -1,6 +1,6 @@
-/* Loja Systekna · service worker v1.6.0
+/* Loja Systekna · service worker v1.7.0
    Atualização imediata com self.skipWaiting() e estratégia Network-First para scripts. */
-const VERSION = "stk-loja-v1.6.0";
+const VERSION = "stk-loja-v1.7.0";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/styles.css",

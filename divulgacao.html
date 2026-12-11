@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1210">
+<meta name="color-scheme" content="dark">
+<title>Kit de Divulgação WhatsApp — Portfólio Systekna</title>
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E1210;
+    --surface: #171D1A;
+    --surface-2: #202824;
+    --line: #2C3733;
+    --accent: #6FCF97;
+    --accent-fg: #08120C;
+    --info: #7FA6CF;
+    --warn: #E0C185;
+    --text: #EEF5F0;
+    --muted: #98A89E;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Space Grotesk", system-ui, sans-serif; min-height: 100dvh; }
+  body {
+    background-image:
+      radial-gradient(600px 320px at 12% 0%, rgba(111, 207, 151, 0.10), transparent 60%),
+      radial-gradient(520px 280px at 90% 10%, rgba(127, 166, 207, 0.08), transparent 60%);
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 20px; border-radius: var(--radius);
+    background: rgba(23, 29, 26, 0.78); backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--line); margin-bottom: 20px;
+  }
+  .brand h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+  .brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .back {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2);
+    color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600;
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .guide {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+    margin-bottom: 22px;
+  }
+  .step {
+    padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line);
+  }
+  .step b { display: block; font-size: 13px; color: var(--accent); font-family: "IBM Plex Mono", monospace; margin-bottom: 4px; }
+  .step p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px;
+  }
+  .card {
+    display: flex; flex-direction: column; gap: 14px; padding: 16px;
+    border-radius: var(--radius); background: rgba(23, 29, 26, 0.85);
+    backdrop-filter: blur(16px) saturate(180%); border: 1px solid var(--line);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-head h2 { margin: 0; font-size: 17px; }
+  .card-head small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .pill {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; padding: 4px 8px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--accent);
+    white-space: nowrap;
+  }
+  .previews { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: stretch; }
+  .thumb {
+    border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #090C0A;
+    display: block; position: relative;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb.story { aspect-ratio: 9 / 16; }
+  .thumb.cover { aspect-ratio: 16 / 9; align-self: center; }
+  .thumb span {
+    position: absolute; left: 6px; bottom: 6px; padding: 2px 6px; border-radius: 6px;
+    background: rgba(14, 18, 16, 0.82); color: var(--text); font-size: 10px;
+    font-family: "IBM Plex Mono", monospace; border: 1px solid var(--line);
+  }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--text); text-decoration: none;
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn:active { transform: scale(0.98); }
+  .btn.pri { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); grid-column: span 2; }
+  .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none;
+    background: var(--accent); color: var(--accent-fg); padding: 10px 16px; border-radius: 10px;
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+    transition: opacity 0.18s ease, transform 0.18s ease; z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Kit de Divulgação WhatsApp — Systekna</h1>
+      <p>Status Vertical (9:16), Capa Horizontal (16:9), links com cache-busting e legendas prontas em 1 toque.</p>
+    </div>
+    <a class="back" href="./">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      Voltar para Loja
+    </a>
+  </header>
+
+  <section class="guide" aria-label="Como publicar no Status do WhatsApp">
+    <div class="step">
+      <b>TELA 1 — STATUS (9:16)</b>
+      <p>Toque em <strong>Compartilhar Status</strong> (ou <strong>Baixar 9:16</strong>) e publique a arte vertical em tela cheia no Status.</p>
+    </div>
+    <div class="step">
+      <b>TELA 2 — LINK CLICÁVEL (16:9)</b>
+      <p>Toque em <strong>Copiar Link</strong>, abra o Status de Texto, cole a URL e aguarde 2–3s o banner aparecer antes de publicar.</p>
+    </div>
+    <div class="step">
+      <b>CHAT E GRUPOS</b>
+      <p>Envie a <strong>Capa 16:9</strong> com a <strong>Legenda</strong> copiada ou toque em <strong>WhatsApp</strong> para enviar direto.</p>
+    </div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const ITEMS = [
+  {
+    id: "arenapro-aluno",
+    name: "ArenaPro Aluno",
+    pub: "Pais e Atletas",
+    palette: "Verde / Creme",
+    url: "https://celsoalmeidalf.github.io/arenapro-aluno/hom/?v=2",
+    statusImg: "midia/arenapro-aluno-status.jpg",
+    coverImg: "midia/arenapro-aluno-cover.jpg",
+    caption: `https://celsoalmeidalf.github.io/arenapro-aluno/hom/?v=2
+
+Conheça o ArenaPro Aluno (v1.0.0)!
+O dia a dia do atleta na palma da mão:
+* Carteirinha digital com QR Code
+* Frequência em campo e avisos da escolinha
+* Acompanhamento de mensalidades e comprovantes
+* Instalável no celular (PWA), funciona offline e sem anúncios!
+
+Toque no link acima para testar o preview online!`
+  },
+  {
+    id: "arenapro-gestao",
+    name: "ArenaPro Gestão",
+    pub: "Escolinhas e Treinadores",
+    palette: "Verde / Branco",
+    url: "https://celsoalmeidalf.github.io/arenapro-gestao/hom/?v=2",
+    statusImg: "midia/arenapro-gestao-status.jpg",
+    coverImg: "midia/arenapro-gestao-cover.jpg",
+    caption: `https://celsoalmeidalf.github.io/arenapro-gestao/hom/?v=2
+
+Conheça o ArenaPro Gestão (v1.0.0)!
+Controle total da sua escolinha de futebol sem planilhas na beira do campo:
+* Chamada rápida por câmera / QR Code
+* Cadastro completo de alunos, turmas e professores
+* Controle financeiro, adimplência e backup criptografado
+* Funciona offline, sem anúncios e com proteção PIN/2FA!
+
+Toque no link acima para testar o preview online!`
+  },
+  {
+    id: "fit-force",
+    name: "Fit Força",
+    pub: "Musculação e Personal",
+    palette: "Dark / Laranja",
+    url: "https://celsoalmeidalf.github.io/fit-force/hom/?v=2",
+    statusImg: "midia/fit-force-status.jpg",
+    coverImg: "midia/fit-force-cover.jpg",
+    caption: `https://celsoalmeidalf.github.io/fit-force/hom/?v=2
+
+Conheça o Fit Força (v1.0.0)!
+Musculação inteligente e sobrecarga progressiva sem estagnar:
+* 41 músculos mapeados com status de recuperação
+* Séries avançadas (W/S/D/F) e cálculo de anilhas em 1 toque
+* Mapa de volume semanal (7d) e mídia própria nos exercícios
+* 100% privado, funciona offline e zero anúncios!
+
+Toque no link acima para testar o preview online!`
+  },
+  {
+    id: "fit-smart",
+    name: "Fit Smart",
+    pub: "Fitness, Nutrição e Saúde",
+    palette: "Dark / Turquesa",
+    url: "https://celsoalmeidalf.github.io/fit-smart/hom/?v=2",
+    statusImg: "midia/fit-smart-status.jpg",
+    coverImg: "midia/fit-smart-cover.jpg",
+    caption: `https://celsoalmeidalf.github.io/fit-smart/hom/?v=2
+
+Conheça o Fit Smart (v1.0.0)!
+Evolução corporal e métricas diárias com constância real:
+* Média móvel de 7 dias para peso e medidas
+* Atalhos rápidos na tela inicial e gráficos limpos
+* 100% privado (local-first), backup seguro e biometria
+* Instalável direto no celular e funciona offline!
+
+Toque no link acima para testar o preview online!`
+  },
+  {
+    id: "zion-agenda",
+    name: "ZION Agenda",
+    pub: "Salões, Barbearias e Estúdios",
+    palette: "Magenta / Claro",
+    url: "https://celsoalmeidalf.github.io/zion-agenda/hom/?v=2",
+    statusImg: "midia/zion-agenda-status.jpg",
+    coverImg: "midia/zion-agenda-cover.jpg",
+    caption: `https://celsoalmeidalf.github.io/zion-agenda/hom/?v=2
+
+Conheça o ZION Agenda (v1.0.0)!
+Agenda, comandas, caixa e comissões sem depender de internet ou mensalidades caras:
+* Agenda por profissional e controle de comandas
+* Fluxo de caixa, estornos e cálculo automático de comissões
+* Atalho integrado para chamar clientes no WhatsApp
+* Sistema offline-first com proteção por PIN, biometria e 2FA!
+
+Toque no link acima para testar o preview online!`
+  }
+];
+
+const ICO = {
+  share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+  down: '<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  link: '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  send: '<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>'
+};
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+async function copyText(text, label) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(label + " copiado");
+  } catch {
+    showToast("Copie manualmente no campo selecionado");
+  }
+}
+
+async function shareStatusImage(item) {
+  try {
+    const res = await fetch(item.statusImg);
+    const blob = await res.blob();
+    const file = new File([blob], item.id + "-status.jpg", { type: "image/jpeg" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: item.name, text: item.url });
+      showToast("Imagem enviada ao menu de compartilhamento");
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  const a = document.createElement("a");
+  a.href = item.statusImg;
+  a.download = item.id + "-status.jpg";
+  a.click();
+  showToast("Status 9:16 baixado para sua galeria");
+}
+
+const grid = document.getElementById("grid");
+ITEMS.forEach(item => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="card-head">
+      <div>
+        <h2>${item.name}</h2>
+        <small>${item.pub}</small>
+      </div>
+      <span class="pill">${item.palette}</span>
+    </div>
+    <div class="previews">
+      <a class="thumb story" href="${item.statusImg}" target="_blank" rel="noopener">
+        <img src="${item.statusImg}" alt="Status 9:16 ${item.name}" loading="lazy">
+        <span>9:16</span>
+      </a>
+      <a class="thumb cover" href="${item.coverImg}" target="_blank" rel="noopener">
+        <img src="${item.coverImg}" alt="Capa 16:9 ${item.name}" loading="lazy">
+        <span>16:9</span>
+      </a>
+    </div>
+    <div class="actions">
+      <button class="btn pri" data-act="share">${ICO.share} Compartilhar Status</button>
+      <a class="btn" href="${item.statusImg}" download="${item.id}-status.jpg">${ICO.down} Baixar 9:16</a>
+      <a class="btn" href="${item.coverImg}" download="${item.id}-cover.jpg">${ICO.down} Baixar 16:9</a>
+      <button class="btn" data-act="link">${ICO.link} Copiar Link</button>
+      <button class="btn" data-act="caption">${ICO.copy} Legenda</button>
+      <a class="btn" style="grid-column: span 2" href="https://api.whatsapp.com/send?text=${encodeURIComponent(item.caption)}" target="_blank" rel="noopener">${ICO.send} Enviar no WhatsApp</a>
+    </div>
+  `;
+  card.querySelector('[data-act="share"]').onclick = () => shareStatusImage(item);
+  card.querySelector('[data-act="link"]').onclick = () => copyText(item.url, "Link (?v=2)");
+  card.querySelector('[data-act="caption"]').onclick = () => copyText(item.caption, "Legenda");
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
